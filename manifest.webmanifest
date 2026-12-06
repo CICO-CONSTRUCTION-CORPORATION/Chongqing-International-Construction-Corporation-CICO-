@@ -1,8 +1,8 @@
 {
   "id": "/Chongqing-International-Construction-Corporation-CICO-/",
-  "name": "CICO HR MANAGEMENT",
-  "short_name": "CICO HR",
-  "description": "Chongqing International Construction Corporation – Corporate Website and HR Management System",
+  "name": "Chongqing International Construction Corporation",
+  "short_name": "CICO",
+  "description": "CICO corporate website and staff services",
   "start_url": "/Chongqing-International-Construction-Corporation-CICO-/",
   "scope": "/",
   "display": "standalone",
