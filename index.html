@@ -3,7 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#102b46">
+  <meta name="theme-color" content="#0B3B8C">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <meta name="description" content="Chongqing International Construction Corporation — engineering and construction.">
   <title>CICO | Chongqing International Construction Corporation</title>
   <style>
@@ -20,6 +23,7 @@
     footer{background:#091d30;color:#c5d0db;padding:26px 0;font-size:12px}footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.footbrand{font-weight:800;color:#fff}
     @media(max-width:800px){.links{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;padding:18px 22px 24px;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:17px}.links.open{display:flex}.menu{display:block}.nav>.login{display:none}.hero{min-height:560px}.hero-content{padding:76px 0}.intro-grid,.project-card,.contact-grid{grid-template-columns:1fr}.intro-grid{gap:28px}.project-image{min-height:250px}.project-copy{padding:30px}.service-grid{grid-template-columns:1fr 1fr}.value-grid{grid-template-columns:1fr;gap:22px}}
     @media(max-width:520px){.wrap{width:min(var(--max),calc(100% - 30px))}.topbar .wrap{font-size:11px}.nav{height:68px}.links{top:68px}.brand strong{font-size:12px}.brand small{font-size:9px}.mark{width:40px;height:40px}.hero{min-height:520px}.hero h1{font-size:43px}.hero p{font-size:15px}.btn{padding:12px 14px}.intro,.services,.project,.contact{padding:58px 0}.service-grid{grid-template-columns:1fr}.intro-photo{min-height:260px}.section-head{margin-bottom:25px}.staff{padding:28px}}
+      .install-tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.install-tools .btn{border:1px solid #ffffff55;cursor:pointer}.install-tools .btn.apk{background:transparent;color:#fff;border-color:#ffffff66}.install-tools button[hidden]{display:none!important}
   </style>
 </head>
 <body>
@@ -57,15 +61,21 @@
     </div></div></section>
     <section class="contact" id="contact"><div class="wrap"><div class="section-head"><div class="eyebrow">Get in touch</div><h2>Let’s build what comes next.</h2><p>Contact the company team for business, project and general enquiries.</p></div><div class="contact-grid">
       <div class="contact-panel"><h3>Company enquiries</h3><p>Official contact details can be added here once confirmed by the company.</p><div class="contact-line"><strong>Company</strong><br>Chongqing International Construction Corporation (CICO)</div><div class="contact-line"><strong>Location</strong><br>Kenya project operations</div><div class="contact-line"><strong>Email / Telephone</strong><br>To be added</div></div>
-      <div class="staff" id="staff"><div class="eyebrow">CICO team access</div><h3>Staff Login</h3><p>Access the secure CICO Human Resources Management System for your employee profile, attendance, leave, payroll and staff services. Sign in using the account issued by your HR administrator.</p><a class="btn" href="https://cico-construction-corporation.github.io/CICO-HR-Management-System/">STAFF SIGN IN ↗</a><p class="staff-note">Secure sign-in is provided by the CICO HR Management System. Your password is entered only on the HR portal.</p></div>
+      <div class="staff" id="staff"><div class="eyebrow">CICO team access</div><h3>Staff Login</h3><p>Access the secure CICO Human Resources Management System for your employee profile, attendance, leave, payroll and staff services. Sign in using the account issued by your HR administrator.</p><a class="btn" href="https://cico-construction-corporation.github.io/CICO-HR-Management-System/">STAFF SIGN IN ↗</a><div class="install-tools"><button type="button" class="btn" id="installPwaBtn" hidden>INSTALL APP / 安装应用</button><a class="btn apk" href="https://github.com/CICO-CONSTRUCTION-CORPORATION/CICO-HR-Management-System/releases/latest/download/cico-hr.apk">DOWNLOAD ANDROID APK / 下载安卓 APK</a></div><p class="staff-note">Secure sign-in is provided by the CICO HR Management System. Your password is entered only on the HR portal.</p></div>
     </div></div></section>
   </main>
-  <footer><div class="wrap"><span class="footbrand">CICO · Chongqing International Construction Corporation</span><span>© <span id="year"></span> CICO. All rights reserved.</span></div></footer>
+  <footer><div class="wrap"><span class="footbrand">CICO · Chongqing International Construction Corporation</span><span>© <span id="year"></span> CICO. All rights reserved.</span><span><a href="https://github.com/CICO-CONSTRUCTION-CORPORATION/CICO-HR-Management-System/releases/latest/download/cico-hr.apk" style="color:#fff;text-decoration:underline">Download Android APK</a></span></div></footer>
   <script>
     const menu=document.getElementById('menubtn'),links=document.getElementById('navlinks');
     menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'×':'☰';});
     links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰';}));
     document.getElementById('year').textContent=new Date().getFullYear();
+    let cicoInstallPrompt=null;
+    const installPwaBtn=document.getElementById('installPwaBtn');
+    window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();cicoInstallPrompt=event;if(installPwaBtn)installPwaBtn.hidden=false;});
+    if(installPwaBtn)installPwaBtn.addEventListener('click',async()=>{if(!cicoInstallPrompt){alert('To install, use your browser menu and choose Install app or Add to Home Screen.');return;}cicoInstallPrompt.prompt();await cicoInstallPrompt.userChoice;cicoInstallPrompt=null;installPwaBtn.hidden=true;});
+    window.addEventListener('appinstalled',()=>{if(installPwaBtn)installPwaBtn.hidden=true;});
+    if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(error=>console.warn('CICO service worker registration failed',error)));}
   </script>
 </body>
 </html>
